@@ -1,5 +1,5 @@
-import { Grid, GridItem } from '@chakra-ui/react';
-import Navbar from './components/Navbar';
+import { Grid, GridItem } from "@chakra-ui/react";
+import Navbar from "./components/Navbar";
 
 function App() {
   return (
@@ -12,12 +12,10 @@ function App() {
       <GridItem area="nav">
         <Navbar />
       </GridItem>
-      <GridItem area="aside" bg="gold" display={{ base: 'none', lg: 'block' }}>
+      <GridItem area="aside" display={{ base: "none", lg: "block" }}>
         Aside
       </GridItem>
-      <GridItem area="main" bg="dodgerblue">
-        Main
-      </GridItem>
+      <GridItem area="main">Main</GridItem>
     </Grid>
   );
 }
