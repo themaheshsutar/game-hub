@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import useData from "./useData";
 import type { Genre } from "./useGenres";
 
@@ -15,9 +16,17 @@ export interface Game {
   metacritic: number;
 }
 
-const useGames = (selectedGenre: Genre | null) =>
-  useData<Game>("/games", { params: { genres: selectedGenre?.id } }, [
-    selectedGenre?.id,
-  ]);
+const useGames = (selectedGenre: Genre | null) => {
+  const requestConfig = useMemo(
+    () => ({
+      params: {
+        genres: selectedGenre?.id,
+      },
+    }),
+    [selectedGenre?.id]
+  );
+
+  return useData<Game>("/games", requestConfig);
+};
 
 export default useGames;

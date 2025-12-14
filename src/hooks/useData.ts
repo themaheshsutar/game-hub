@@ -7,38 +7,31 @@ interface FetchResponse<T> {
   results: T[];
 }
 
-const useData = <T>(
-  endPoint: string,
-  requestConfig?: AxiosRequestConfig,
-  deps?: any[]
-) => {
+const useData = <T>(endPoint: string, requestConfig?: AxiosRequestConfig) => {
   const [data, setData] = useState<T[]>([]);
   const [error, setError] = useState("");
   const [isLoading, setLoading] = useState(true);
 
-  useEffect(
-    () => {
-      const controller = new AbortController();
+  useEffect(() => {
+    const controller = new AbortController();
 
-      apiClient
-        .get<FetchResponse<T>>(endPoint, {
-          signal: controller.signal,
-          ...requestConfig,
-        })
-        .then((res) => {
-          setData(res.data.results);
-          setLoading(false);
-        })
-        .catch((err) => {
-          if (err instanceof CanceledError) return;
-          setError(err.message);
-          setLoading(false);
-        });
+    apiClient
+      .get<FetchResponse<T>>(endPoint, {
+        signal: controller.signal,
+        ...requestConfig,
+      })
+      .then((res) => {
+        setData(res.data.results);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (err instanceof CanceledError) return;
+        setError(err.message);
+        setLoading(false);
+      });
 
-      return () => controller.abort();
-    },
-    deps ? [...deps] : []
-  );
+    return () => controller.abort();
+  }, [endPoint, requestConfig]);
 
   return { data, error, isLoading };
 };
