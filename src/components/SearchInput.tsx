@@ -1,0 +1,12 @@
+import { Input, InputGroup, InputAddon, Icon, Box } from "@chakra-ui/react";
+import { BsSearch } from "react-icons/bs";
+
+const SearchInput = () => {
+  return (
+    <InputGroup startElement={<BsSearch />}>
+      <Input borderRadius={20} placeholder="Search games.." variant="subtle" />
+    </InputGroup>
+  );
+};
+
+export default SearchInput;
