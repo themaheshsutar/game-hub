@@ -1,6 +1,6 @@
 import useGenres, { type Genre } from "@/hooks/useGenres";
 import getCroppedImageUrl from "@/services/image-url";
-import { Box, Button, HStack, Image } from "@chakra-ui/react";
+import { Box, Button, Heading, HStack, Image } from "@chakra-ui/react";
 import GenreSkeleton from "./GenreSkeleton";
 
 interface Props {
@@ -18,6 +18,10 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
 
   return (
     <>
+      <Heading fontSize="2xl" marginBottom={3}>
+        Genres
+      </Heading>
+
       {isLoading && (
         <ul>
           {skeletons.map((skeleton) => (
@@ -29,8 +33,9 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
       <Box as="ul">
         {data.map((genre) => (
           <Box as="li" key={genre.id} paddingY="5px">
-            <HStack>
+            <HStack gap={2} align="center" w="100%">
               <Image
+                objectFit="cover"
                 boxSize="32px"
                 borderRadius={8}
                 src={getCroppedImageUrl(genre.image_background)}
@@ -41,6 +46,13 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
                 padding={1}
                 fontSize="md"
                 variant="plain"
+                whiteSpace="normal"
+                overflowWrap="anywhere"
+                flex={1}
+                textAlign="left"
+                display="flex"
+                alignItems="center"
+                justifyContent="flex-start"
                 _hover={{ textDecoration: "underline" }}
               >
                 {genre.name}
