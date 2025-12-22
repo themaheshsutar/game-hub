@@ -1,6 +1,6 @@
 # Game Hub
 
-![Static Badge](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&link=https%3A%2F%2Febook-website-eight-gamma.vercel.app)
+**[Live Demo](https://game-hub-taupe-nu.vercel.app)**
 
 > A minimal React + Vite project demonstrating a game listing UI built with Chakra UI.
 
