@@ -1,4 +1,4 @@
-# Game Hub
+# Game Hub App
 
 **[Live Demo](https://game-hub-taupe-nu.vercel.app)**
 
